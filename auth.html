@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auth - Mobile UI Kit</title>
+  <link rel="stylesheet" href="src/mobile-ui.css">
+  <script defer src="src/mobile-ui.js"></script>
+</head>
+<body class="ui-no-footer">
+  <main class="ui-auth">
+    <div class="ui-auth-stack">
+      <div class="ui-auth-head">
+        <span class="ui-brand-mark">U</span>
+        <div>
+          <h1>Connexion</h1>
+          <p class="ui-subtitle">Acces a votre espace projet</p>
+        </div>
+      </div>
+
+      <form class="ui-auth-panel ui-stack">
+        <div class="ui-field">
+          <div class="ui-field-label">
+            <label for="email">Email</label>
+            <span data-ui-icon="mail"></span>
+          </div>
+          <input class="ui-input" id="email" type="email" placeholder="vous@example.com" autocomplete="email">
+        </div>
+
+        <div class="ui-field">
+          <div class="ui-field-label">
+            <label for="password">Mot de passe</label>
+            <span data-ui-icon="lock"></span>
+          </div>
+          <input class="ui-input" id="password" type="password" placeholder="********" autocomplete="current-password">
+        </div>
+
+        <div class="ui-auth-meta">
+          <label class="ui-switch">
+            <input type="checkbox">
+            <span class="ui-switch-track"><span class="ui-switch-thumb"></span></span>
+            Se souvenir de moi
+          </label>
+        </div>
+
+        <button class="ui-btn ui-btn-primary" type="button" data-ui-toast="Connexion simulee" data-ui-toast-type="success">
+          <span data-ui-icon="lock"></span>
+          Se connecter
+        </button>
+      </form>
+
+      <div class="ui-auth-foot">
+        <a class="ui-auth-back" href="index.html">
+          <span data-ui-icon="arrow-left"></span>
+          Retour demo
+        </a>
+        <a href="#" class="ui-auth-link">Mot de passe oublie ?</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

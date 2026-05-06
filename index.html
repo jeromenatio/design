@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile UI Kit</title>
+  <link rel="stylesheet" href="src/mobile-ui.css">
+  <script defer src="src/mobile-ui.js"></script>
+</head>
+<body>
+  <header class="ui-header">
+    <div class="ui-brand">
+      <span class="ui-brand-mark">U</span>
+      <div>
+        <strong>Mobile UI Kit</strong>
+        <p class="ui-subtitle">Composants vanilla</p>
+      </div>
+    </div>
+    <span class="ui-spacer"></span>
+    <button class="ui-icon-btn" data-ui-toast="Nouvelle notification" data-ui-toast-type="info" aria-label="Notifications">
+      <span data-ui-icon="bell"></span>
+      <span class="ui-badge">3</span>
+    </button>
+    <button class="ui-icon-btn" data-ui-drawer-open="main-drawer" aria-label="Menu">
+      <span data-ui-icon="menu"></span>
+    </button>
+  </header>
+
+  <div class="ui-titlebar ui-fixed-titlebar">
+    <span class="ui-titlebar-icon" data-ui-icon="home"></span>
+    <h1>Catalogue</h1>
+  </div>
+
+  <aside class="ui-drawer" id="main-drawer" aria-hidden="true">
+    <div class="ui-titlebar ui-drawer-head">
+      <div class="ui-brand">
+        <span class="ui-brand-mark">U</span>
+        <strong>Navigation</strong>
+      </div>
+      <button class="ui-icon-btn" data-ui-drawer-close="main-drawer" aria-label="Fermer">
+        <span data-ui-icon="x"></span>
+      </button>
+    </div>
+    <nav class="ui-drawer-nav">
+      <a href="#layout" aria-current="page"><span data-ui-icon="home"></span> Layout</a>
+      <a href="#actions"><span data-ui-icon="plus"></span> Actions</a>
+      <a href="#forms"><span data-ui-icon="user"></span> Formulaires</a>
+      <a href="chat.html"><span data-ui-icon="send"></span> Page chat</a>
+      <a href="auth.html"><span data-ui-icon="lock"></span> Page auth</a>
+    </nav>
+    <div class="ui-drawer-foot">
+      <button class="ui-btn ui-btn-danger">
+        <span data-ui-icon="log-out"></span>
+        Deconnexion
+      </button>
+    </div>
+  </aside>
+  <div class="ui-drawer-backdrop" data-ui-drawer-backdrop="main-drawer"></div>
+
+  <main class="ui-app ui-app-with-titlebar">
+    <div class="ui-main">
+      <section class="ui-band" id="layout">
+        <div class="ui-doc-section">
+          <div class="ui-doc-heading">
+            <h2>1. Layout mobile</h2>
+            <p class="ui-subtitle">Header fixed, titlebar, drawer, footer et FAB.</p>
+          </div>
+          <button class="ui-btn ui-btn-primary ui-btn-sm" data-ui-modal-open="demo-modal">
+            <span data-ui-icon="plus"></span>
+            Ajouter
+          </button>
+
+          <div class="ui-grid">
+            <article class="ui-card">
+              <h3>Header fixed</h3>
+              <p>Navigation, marque, actions et notifications dans une barre compacte.</p>
+            </article>
+            <article class="ui-card">
+              <h3>Footer mobile</h3>
+              <p>Navigation persistante masquee automatiquement sur tablette et desktop.</p>
+            </article>
+            <article class="ui-card">
+              <h3>Side drawer</h3>
+              <p>Menu lateral controle avec attributs `data-ui-drawer-*`.</p>
+            </article>
+            <article class="ui-card">
+              <h3>Titlebar fixed</h3>
+              <p>Barre compacte sous le header avec une icone et un titre.</p>
+            </article>
+          </div>
+          <pre class="ui-code"><code>&lt;header class="ui-header"&gt;...&lt;/header&gt;
+&lt;div class="ui-titlebar ui-fixed-titlebar"&gt;
+  &lt;span class="ui-titlebar-icon" data-ui-icon="home"&gt;&lt;/span&gt;
+  &lt;h1&gt;Titre&lt;/h1&gt;
+&lt;/div&gt;
+&lt;main class="ui-app ui-app-with-titlebar"&gt;...&lt;/main&gt;</code></pre>
+        </div>
+      </section>
+
+      <section class="ui-band" id="actions">
+        <div class="ui-panel ui-doc-section">
+          <div class="ui-doc-heading">
+            <h2>2. Actions et feedback</h2>
+            <p class="ui-subtitle">Boutons, badges, tabs, toasts, menus, themes et busy state.</p>
+          </div>
+          <div class="ui-actions">
+            <button class="ui-btn ui-btn-primary"><span data-ui-icon="check"></span> Valider</button>
+            <button class="ui-btn">Secondaire</button>
+            <button class="ui-btn ui-btn-danger"><span data-ui-icon="alert"></span> Supprimer</button>
+            <button class="ui-icon-btn" aria-label="Recherche"><span data-ui-icon="search"></span></button>
+            <button class="ui-icon-btn" aria-label="Parametres"><span data-ui-icon="settings"></span></button>
+          </div>
+          <div class="ui-actions">
+            <span class="ui-badge ui-badge-soft">Draft</span>
+            <span class="ui-badge ui-badge-info ui-badge-dot">Info</span>
+            <span class="ui-badge ui-badge-success ui-badge-dot">Actif</span>
+            <span class="ui-badge ui-badge-warning">A verifier</span>
+            <span class="ui-badge ui-badge-danger">Erreur</span>
+          </div>
+          <div class="ui-theme-picker" aria-label="Themes">
+            <button class="ui-btn ui-btn-sm" type="button" data-ui-theme-value="default" aria-pressed="true">Default</button>
+            <button class="ui-btn ui-btn-sm" type="button" data-ui-theme-value="ocean" aria-pressed="false">Ocean</button>
+            <button class="ui-btn ui-btn-sm" type="button" data-ui-theme-value="forest" aria-pressed="false">Forest</button>
+            <button class="ui-btn ui-btn-sm" type="button" data-ui-theme-value="sunset" aria-pressed="false">Sunset</button>
+            <button class="ui-btn ui-btn-sm" type="button" data-ui-theme-value="orchid" aria-pressed="false">Orchid</button>
+            <button class="ui-btn ui-btn-sm" type="button" data-ui-theme-value="mono" aria-pressed="false">Mono</button>
+            <button class="ui-btn ui-btn-sm" type="button" data-ui-theme-value="mint" aria-pressed="false">Mint</button>
+            <button class="ui-btn ui-btn-sm" type="button" data-ui-theme-value="berry" aria-pressed="false">Berry</button>
+          </div>
+          <div class="ui-tabs" role="tablist">
+            <button class="ui-tab" aria-selected="true">Aujourd'hui</button>
+            <button class="ui-tab">Semaine</button>
+            <button class="ui-tab">Mois</button>
+          </div>
+          <pre class="ui-code"><code>&lt;button class="ui-btn ui-btn-primary" data-ui-busy-button&gt;Sauver&lt;/button&gt;
+&lt;button class="ui-btn" data-ui-toast-title="Titre" data-ui-toast="Contenu"&gt;Toast&lt;/button&gt;
+&lt;div class="ui-menu ui-menu-up"&gt;...&lt;/div&gt;</code></pre>
+          <div class="ui-actions">
+            <button class="ui-btn ui-btn-sm" data-ui-toast="Operation terminee" data-ui-toast-type="success">Toast succes</button>
+            <button class="ui-btn ui-btn-sm" data-ui-toast-title="Synchronisation" data-ui-toast="Les donnees sont a jour." data-ui-toast-type="info">Toast complet</button>
+            <button class="ui-btn ui-btn-sm" onclick="MobileUI.setLoading(true); setTimeout(function(){ MobileUI.setLoading(false); }, 1200)">Loader global</button>
+            <button class="ui-btn ui-btn-sm ui-btn-primary" data-ui-busy-button type="button">Action busy</button>
+            <button class="ui-btn ui-btn-sm" data-ui-modal-open="demo-modal">FAB demo</button>
+            <div class="ui-menu ui-menu-down">
+              <button class="ui-icon-btn ui-menu-trigger" data-ui-menu-toggle aria-label="Menu contextuel">
+                <span data-ui-icon="more-vertical"></span>
+              </button>
+              <div class="ui-menu-list">
+                <button class="ui-menu-item"><span data-ui-icon="check"></span> Marquer</button>
+                <button class="ui-menu-item"><span data-ui-icon="settings"></span> Configurer</button>
+                <button class="ui-menu-item"><span data-ui-icon="log-out"></span> Quitter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ui-band" id="forms">
+        <div class="ui-grid">
+          <form class="ui-panel ui-doc-section">
+            <div class="ui-doc-heading">
+              <h2>3. Champs configuration</h2>
+              <p class="ui-subtitle">Champs type Codex Mobile avec label, icone et description.</p>
+            </div>
+
+            <section class="ui-settings-group">
+              <h3>Application</h3>
+              <label class="ui-setting-row">
+                <span class="ui-setting-main">
+                  <span data-ui-icon="settings"></span>
+                  <strong class="ui-setting-label">Theme</strong>
+                </span>
+                <select class="ui-setting-input ui-setting-select">
+                  <option>Default</option>
+                  <option>Ocean</option>
+                  <option>Forest</option>
+                  <option>Sunset</option>
+                </select>
+                <small class="ui-setting-desc">Change l'ambiance generale de l'interface.</small>
+              </label>
+
+              <label class="ui-setting-row ui-setting-row-accent">
+                <span class="ui-setting-main">
+                  <span data-ui-icon="bell"></span>
+                  <strong class="ui-setting-label">Notifications</strong>
+                </span>
+                <input class="ui-setting-input" type="number" value="5" min="1" max="30">
+                <small class="ui-setting-desc">Duree d'affichage des toasts globaux.</small>
+              </label>
+
+              <label class="ui-setting-row">
+                <span class="ui-setting-main">
+                  <span data-ui-icon="home"></span>
+                  <strong class="ui-setting-label">Dossier racine</strong>
+                </span>
+                <input class="ui-setting-input ui-setting-input-wide" value="/projects" placeholder="/projects">
+                <small class="ui-setting-desc">Chemin de base utilise par les projets.</small>
+              </label>
+            </section>
+
+            <section class="ui-settings-group">
+              <h3>Acces</h3>
+              <label class="ui-setting-row">
+                <span class="ui-setting-main">
+                  <span data-ui-icon="lock"></span>
+                  <strong class="ui-setting-label">Full access</strong>
+                </span>
+                <span class="ui-switch">
+                  <input type="checkbox" checked>
+                  <span class="ui-switch-track"><span class="ui-switch-thumb"></span></span>
+                </span>
+                <small class="ui-setting-desc">Active le mode de travail sans restriction locale.</small>
+              </label>
+
+              <label class="ui-setting-row is-error">
+                <span class="ui-setting-main">
+                  <span data-ui-icon="alert"></span>
+                  <strong class="ui-setting-label">Timeout</strong>
+                </span>
+                <input class="ui-setting-input" type="number" value="0" min="1" max="120">
+                <small class="ui-setting-desc">Delai maximal avant interruption d'une action.</small>
+                <span class="ui-setting-error">La valeur doit etre superieure ou egale a 1.</span>
+              </label>
+            </section>
+            <pre class="ui-code"><code>&lt;label class="ui-setting-row"&gt;
+  &lt;span class="ui-setting-main"&gt;
+    &lt;span data-ui-icon="settings"&gt;&lt;/span&gt;
+    &lt;strong class="ui-setting-label"&gt;Theme&lt;/strong&gt;
+  &lt;/span&gt;
+  &lt;select class="ui-setting-input ui-setting-select"&gt;...&lt;/select&gt;
+  &lt;small class="ui-setting-desc"&gt;Description pleine largeur.&lt;/small&gt;
+&lt;/label&gt;</code></pre>
+          </form>
+
+          <form class="ui-panel ui-doc-section">
+            <div class="ui-doc-heading">
+              <h2>4. Formulaire standard</h2>
+              <p class="ui-subtitle">Champs classiques, erreurs et placeholders.</p>
+            </div>
+            <div class="ui-field">
+              <div class="ui-field-label">
+                <label for="name">Nom</label>
+                <span data-ui-icon="user"></span>
+              </div>
+              <input class="ui-input" id="name" placeholder="Marie Martin">
+            </div>
+            <div class="ui-field">
+              <div class="ui-field-label">
+                <label>Projet</label>
+                <span data-ui-icon="chevron-down"></span>
+              </div>
+              <div class="ui-custom-select">
+                <input type="hidden" name="project" value="Dashboard">
+                <button class="ui-custom-select-trigger" type="button" data-ui-select-toggle>
+                  <span data-ui-select-value>Dashboard</span>
+                  <span data-ui-icon="chevron-down"></span>
+                </button>
+                <div class="ui-custom-select-list">
+                  <button class="ui-custom-option" type="button" data-ui-select-option data-value="Dashboard" aria-selected="true">Dashboard</button>
+                  <button class="ui-custom-option" type="button" data-ui-select-option data-value="Messagerie">Messagerie</button>
+                  <button class="ui-custom-option" type="button" data-ui-select-option data-value="Back-office">Back-office</button>
+                </div>
+              </div>
+            </div>
+            <div class="ui-field is-error">
+              <div class="ui-field-label">
+                <label for="notes">Notes</label>
+                <span data-ui-icon="alert"></span>
+              </div>
+              <textarea class="ui-textarea" id="notes" placeholder="Details..."></textarea>
+              <span class="ui-field-error">Ce champ doit contenir au moins 10 caracteres.</span>
+            </div>
+            <label class="ui-switch">
+              <input type="checkbox" checked>
+              <span class="ui-switch-track"><span class="ui-switch-thumb"></span></span>
+              Notifications actives
+            </label>
+            <div class="ui-field">
+              <div class="ui-field-label">
+                <label for="placeholder-demo">Placeholder</label>
+                <span data-ui-icon="mail"></span>
+              </div>
+              <input class="ui-input" id="placeholder-demo" placeholder="placeholder@example.com">
+            </div>
+            <button class="ui-btn ui-btn-primary" type="button">Enregistrer</button>
+            <pre class="ui-code"><code>&lt;div class="ui-field is-error"&gt;
+  &lt;div class="ui-field-label"&gt;
+    &lt;label&gt;Notes&lt;/label&gt;
+    &lt;span data-ui-icon="alert"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;textarea class="ui-textarea"&gt;&lt;/textarea&gt;
+  &lt;span class="ui-field-error"&gt;Message erreur&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </form>
+        </div>
+      </section>
+
+      <section class="ui-band" id="pages">
+        <div class="ui-panel ui-doc-section">
+          <div class="ui-doc-heading">
+            <h2>5. Pages separees</h2>
+            <p class="ui-subtitle">Les experiences completes restent dans leurs pages dediees.</p>
+          </div>
+          <div class="ui-actions">
+            <a class="ui-btn ui-btn-primary" href="chat.html"><span data-ui-icon="send"></span> Page chat</a>
+            <a class="ui-btn" href="auth.html"><span data-ui-icon="lock"></span> Page auth</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ui-band" id="patterns">
+        <div class="ui-panel ui-doc-section">
+          <div class="ui-doc-heading">
+            <h2>6. Patterns mobile</h2>
+            <p class="ui-subtitle">Composants utilitaires pour ecrans denses.</p>
+          </div>
+
+          <nav class="ui-breadcrumbs" aria-label="Fil d'ariane">
+            <a href="#">Accueil</a><span>/</span><a href="#">Projet</a><span>/</span><span>Details</span>
+          </nav>
+
+          <div class="ui-alert-banner ui-alert-banner-warning">
+            <span data-ui-icon="alert"></span>
+            <div>
+              <strong>Maintenance prevue</strong>
+              <p class="ui-subtitle">Les actions longues peuvent etre ralenties.</p>
+            </div>
+          </div>
+
+          <div class="ui-accordion">
+            <details open>
+              <summary><span data-ui-icon="chevron-down"></span> Section ouverte</summary>
+              <div class="ui-accordion-body">Contenu secondaire lisible sans changer d'ecran.</div>
+            </details>
+            <details>
+              <summary><span data-ui-icon="chevron-down"></span> Section fermee</summary>
+              <div class="ui-accordion-body">Detail masque par defaut.</div>
+            </details>
+          </div>
+
+          <div class="ui-action-list">
+            <div class="ui-action-item">
+              <span><strong>Facture avril</strong><small>Glisser ou utiliser les actions rapides.</small></span>
+              <span class="ui-action-rail">
+                <button class="ui-icon-btn" aria-label="Copier"><span data-ui-icon="copy"></span></button>
+                <button class="ui-icon-btn" aria-label="Supprimer"><span data-ui-icon="x"></span></button>
+              </span>
+            </div>
+          </div>
+
+          <div class="ui-empty-state">
+            <span data-ui-icon="search"></span>
+            <strong>Aucun resultat</strong>
+            <span>Modifie les filtres pour relancer la recherche.</span>
+          </div>
+
+          <div class="ui-skeleton-card" aria-label="Chargement">
+            <span class="ui-skeleton" style="width: 70%"></span>
+            <span class="ui-skeleton" style="width: 100%"></span>
+            <span class="ui-skeleton" style="width: 46%"></span>
+          </div>
+
+          <div class="ui-stepper">
+            <div class="ui-step is-complete"><span class="ui-step-index">1</span><span><strong>Compte</strong><small class="ui-subtitle">Informations de base.</small></span></div>
+            <div class="ui-step is-active"><span class="ui-step-index">2</span><span><strong>Verification</strong><small class="ui-subtitle">Etape en cours.</small></span></div>
+            <div class="ui-step"><span class="ui-step-index">3</span><span><strong>Resume</strong><small class="ui-subtitle">Validation finale.</small></span></div>
+          </div>
+
+          <div class="ui-pagination" aria-label="Pagination">
+            <button class="ui-icon-btn" aria-label="Precedent"><span data-ui-icon="arrow-left"></span></button>
+            <button class="ui-btn ui-btn-primary">1</button>
+            <button class="ui-btn">2</button>
+            <button class="ui-icon-btn" aria-label="Suivant"><span data-ui-icon="arrow-right"></span></button>
+          </div>
+
+          <label class="ui-date-picker">
+            <span class="ui-field-label">Date <span data-ui-icon="calendar"></span></span>
+            <input class="ui-input" type="date">
+          </label>
+
+          <div class="ui-dropzone" data-ui-dropzone>
+            <input type="file" hidden>
+            <span data-ui-icon="plus"></span>
+            <strong>Ajouter un fichier</strong>
+            <span>Tap pour choisir un fichier.</span>
+          </div>
+
+          <div class="ui-actions">
+            <button class="ui-btn" data-ui-sheet-open="demo-sheet" type="button">Bottom sheet</button>
+            <button class="ui-btn" data-ui-command-open="demo-command" type="button">Command palette</button>
+          </div>
+          <pre class="ui-code"><code>&lt;div class="ui-accordion"&gt;...&lt;/div&gt;
+&lt;div class="ui-empty-state"&gt;...&lt;/div&gt;
+&lt;button data-ui-sheet-open="sheet-id"&gt;Bottom sheet&lt;/button&gt;
+&lt;button data-ui-command-open="command-id"&gt;Command palette&lt;/button&gt;</code></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <button class="ui-fab ui-fab-right" data-ui-modal-open="demo-modal" aria-label="Nouvelle action">
+    <span data-ui-icon="plus"></span>
+    <span class="ui-badge">1</span>
+  </button>
+
+  <button class="ui-fab ui-fab-left ui-fab-secondary" data-ui-toast-title="Action secondaire" data-ui-toast="FAB gauche active." data-ui-toast-type="info" aria-label="Action rapide gauche">
+    <span data-ui-icon="bell"></span>
+  </button>
+
+  <footer class="ui-footer">
+    <button class="ui-icon-btn" aria-label="Accueil"><span data-ui-icon="home"></span></button>
+    <button class="ui-icon-btn" aria-label="Recherche"><span data-ui-icon="search"></span></button>
+    <button class="ui-icon-btn" aria-label="Notifications"><span data-ui-icon="bell"></span></button>
+    <div class="ui-menu ui-menu-up">
+      <button class="ui-icon-btn ui-menu-trigger" data-ui-menu-toggle aria-label="Menu footer">
+        <span data-ui-icon="more-vertical"></span>
+      </button>
+      <div class="ui-menu-list">
+        <button class="ui-menu-item"><span data-ui-icon="user"></span> Profil</button>
+        <button class="ui-menu-item"><span data-ui-icon="settings"></span> Reglages</button>
+        <button class="ui-menu-item"><span data-ui-icon="log-out"></span> Deconnexion</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="ui-modal" id="demo-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="ui-modal-panel">
+      <header class="ui-modal-head">
+        <h2>Nouvelle action</h2>
+        <button class="ui-icon-btn" data-ui-modal-close aria-label="Fermer">
+          <span data-ui-icon="x"></span>
+        </button>
+      </header>
+      <div class="ui-modal-body ui-stack">
+        <div class="ui-field">
+          <div class="ui-field-label">
+            <label for="modal-title">Titre</label>
+            <span data-ui-icon="check"></span>
+          </div>
+          <input class="ui-input" id="modal-title" placeholder="Nom de l'action">
+        </div>
+        <div class="ui-field">
+          <div class="ui-field-label">
+            <label for="modal-desc">Description</label>
+            <span data-ui-icon="alert"></span>
+          </div>
+          <textarea class="ui-textarea" id="modal-desc" placeholder="Details"></textarea>
+        </div>
+      </div>
+      <footer class="ui-modal-foot">
+        <button class="ui-btn" data-ui-modal-close>Annuler</button>
+        <button class="ui-btn ui-btn-primary" data-ui-toast="Action creee" data-ui-toast-type="success" data-ui-modal-close>Creer</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="ui-bottom-sheet" id="demo-sheet" aria-hidden="true">
+    <div class="ui-sheet-panel">
+      <span class="ui-sheet-handle"></span>
+      <div class="ui-titlebar">
+        <h2>Bottom sheet</h2>
+        <button class="ui-icon-btn" data-ui-sheet-close aria-label="Fermer"><span data-ui-icon="x"></span></button>
+      </div>
+      <p class="ui-subtitle">Panneau mobile pour actions secondaires.</p>
+      <button class="ui-btn ui-btn-primary">Confirmer</button>
+    </div>
+  </div>
+
+  <div class="ui-command" id="demo-command" aria-hidden="true">
+    <div class="ui-command-panel">
+      <div class="ui-field">
+        <div class="ui-field-label"><label for="command-search">Recherche rapide</label><span data-ui-icon="search"></span></div>
+        <input class="ui-input" id="command-search" placeholder="Chercher une action">
+      </div>
+      <div class="ui-command-list">
+        <a class="ui-command-item" href="#"><span data-ui-icon="plus"></span> Nouvelle action</a>
+        <a class="ui-command-item" href="#"><span data-ui-icon="settings"></span> Ouvrir les reglages</a>
+        <button class="ui-command-item" data-ui-command-close type="button"><span data-ui-icon="x"></span> Fermer</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

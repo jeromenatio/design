@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat - Mobile UI Kit</title>
+  <link rel="stylesheet" href="src/mobile-ui.css">
+  <script defer src="src/mobile-ui.js"></script>
+</head>
+<body class="ui-no-footer">
+  <header class="ui-header">
+    <a class="ui-icon-btn" href="index.html" aria-label="Retour">
+      <span data-ui-icon="arrow-left"></span>
+    </a>
+    <div class="ui-brand">
+      <span class="ui-brand-mark">C</span>
+      <div>
+        <strong>Support</strong>
+        <p class="ui-subtitle">Session active</p>
+      </div>
+    </div>
+    <span class="ui-spacer"></span>
+    <button class="ui-icon-btn" aria-label="Recherche">
+      <span data-ui-icon="search"></span>
+    </button>
+  </header>
+
+  <div class="ui-titlebar ui-fixed-titlebar">
+    <span class="ui-titlebar-icon" data-ui-icon="send"></span>
+    <h1>Conversation</h1>
+  </div>
+
+  <main class="ui-chat-shell">
+    <section class="ui-messages" aria-label="Messages">
+      <article class="ui-chat-bubble ui-chat-bubble-assistant">
+        <div class="ui-chat-bubble-head">
+          <strong>Assistant</strong>
+          <span>09:41</span>
+          <button class="ui-icon-btn ui-chat-bubble-copy" type="button" aria-label="Copier">
+            <span data-ui-icon="copy"></span>
+          </button>
+        </div>
+        <p>Bonjour, je peux vous aider sur la configuration de votre projet.</p>
+      </article>
+      <article class="ui-chat-bubble ui-chat-bubble-user">
+        <div class="ui-chat-bubble-head">
+          <strong>Vous</strong>
+          <span>09:42</span>
+          <button class="ui-icon-btn ui-chat-bubble-copy" type="button" aria-label="Copier">
+            <span data-ui-icon="copy"></span>
+          </button>
+        </div>
+        <p>Je veux integrer rapidement une interface mobile-first.</p>
+      </article>
+      <article class="ui-chat-bubble ui-chat-bubble-assistant">
+        <div class="ui-chat-bubble-head">
+          <strong>Assistant</strong>
+          <span>09:43</span>
+          <button class="ui-icon-btn ui-chat-bubble-copy" type="button" aria-label="Copier">
+            <span data-ui-icon="copy"></span>
+          </button>
+        </div>
+        <p>Utilisez le shell, le header fixed, la titlebar et le composeur fixe.</p>
+      </article>
+      <article class="ui-chat-bubble ui-chat-bubble-user">
+        <div class="ui-chat-bubble-head">
+          <strong>Vous</strong>
+          <span>09:44</span>
+          <button class="ui-icon-btn ui-chat-bubble-copy" type="button" aria-label="Copier">
+            <span data-ui-icon="copy"></span>
+          </button>
+        </div>
+        <p>C'est plus proche de l'interface Codex Mobile maintenant.</p>
+      </article>
+    </section>
+
+    <div class="ui-scroll-dock" aria-hidden="true">
+      <button class="ui-icon-btn" type="button" aria-label="Aller en haut">
+        <span data-ui-icon="arrow-up"></span>
+      </button>
+      <button class="ui-icon-btn" type="button" aria-label="Aller en bas">
+        <span data-ui-icon="arrow-down"></span>
+      </button>
+    </div>
+  </main>
+
+  <section class="ui-composer-wrap">
+    <div class="ui-composer-status-row">
+      <div class="ui-composer-status">Pret a envoyer</div>
+    </div>
+    <form class="ui-composer">
+      <textarea rows="1" data-ui-autogrow aria-label="Message" placeholder="Ecrire un message"></textarea>
+      <div class="ui-composer-footer">
+        <div class="ui-health-dot" aria-label="Serveur disponible">
+          <span data-ui-icon="check"></span>
+        </div>
+        <div class="ui-health-dot is-down" aria-label="Integration indisponible">
+          <span data-ui-icon="alert"></span>
+        </div>
+        <div class="ui-composer-actions">
+          <button class="ui-icon-btn" type="button" aria-label="Prompts rapides">
+            <span data-ui-icon="plus"></span>
+          </button>
+          <button class="ui-icon-btn" type="button" aria-label="Vider le message">
+            <span data-ui-icon="x"></span>
+          </button>
+          <button class="ui-icon-btn ui-btn-primary ui-send-btn" type="button" aria-label="Envoyer" data-ui-toast="Message envoye" data-ui-toast-type="success">
+            <span data-ui-icon="send"></span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </section>
+</body>
+</html>
